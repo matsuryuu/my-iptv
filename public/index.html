@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>My IPTV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title">My IPTV</div>
+    <div class="app-subtitle">iptv-org プレイリストビューア</div>
+  </header>
+
+  <main class="app-main">
+    <!-- チャンネル一覧側 -->
+    <section class="sidebar">
+      <div class="playlist-section">
+        <h2 class="section-title">プレイリスト</h2>
+
+        <label class="field">
+          <span class="field-label">プリセット</span>
+<select id="playlist-select">
+  <option value="jp_takelab">日本1（takelab）</option>
+  <option value="jp_muzipacdn">日本2（muzipacdn）</option>
+  <option value="jp_luongz">日本3（luongz）</option>
+  <option value="jp_iptvorg">日本4（iptv-org）</option>
+  <option value="tw">台湾 (TW)</option>
+  <option value="world">全世界</option>
+</select>
+
+
+        </label>
+
+        <label class="field">
+          <span class="field-label">カスタムM3U URL</span>
+          <input
+            type="text"
+            id="custom-playlist-url"
+            placeholder="https://example.com/my-playlist.m3u"
+          />
+        </label>
+
+        <button id="load-playlist-btn" class="primary-button">
+          プレイリストを読み込む
+        </button>
+      </div>
+
+      <div class="my-channel-section">
+        <h2 class="section-title">マイチャンネル</h2>
+
+        <label class="field">
+          <span class="field-label">チャンネル名</span>
+          <input
+            type="text"
+            id="my-channel-name"
+            placeholder="例：NHK General"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">ストリームURL</span>
+          <input
+            type="text"
+            id="my-channel-url"
+            placeholder="https://example.com/stream.m3u8"
+          />
+        </label>
+
+        <button id="add-my-channel-btn" class="secondary-button">
+          マイチャンネルに追加
+        </button>
+
+        <div id="my-channel-list" class="channel-list">
+          <!-- マイチャンネル一覧（あとでJSで表示） -->
+        </div>
+      </div>
+
+
+      <div class="channel-section">
+        <h2 class="section-title">チャンネル一覧</h2>
+<input 
+  type="text"
+  id="channel-filter"
+  class="field"
+  placeholder="チャンネル名で検索..."
+  style="width: 100%; margin-bottom: 8px; padding: 6px;"
+/>
+
+        <div id="channel-list" class="channel-list">
+          <!-- JavaScriptでチャンネルがここに並ぶ -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 動画プレイヤー側 -->
+    <section class="player-area">
+      <div class="player-wrapper">
+        <video
+          id="video-player"
+          class="video-player"
+          controls
+          playsinline
+        >
+          お使いのブラウザは動画の再生に対応していません。
+        </video>
+
+        <div class="player-controls">
+          <button id="fullscreen-btn" class="secondary-button">
+            フルスクリーン
+          </button>
+          <div id="current-channel-label" class="current-channel-label">
+            チャンネル未選択
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- hls.js（HLS再生用） -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <!-- IPTV ロジック -->
+  <script src="./tv.js"></script>
+</body>
+</html>
